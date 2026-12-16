@@ -1,0 +1,9 @@
+# مكتبات تقيلة أو اختيارية — ثبّتها بس لما تحتاجها
+# pip install -r requirements-extra.txt
+kokoro>=0.9.0
+piper-tts>=1.2.0
+coqui-tts>=0.27.0
+demucs>=4.0.1
+audio-separator[cpu]>=0.30.0
+librosa>=0.10.2
+pedalboard>=0.9.16

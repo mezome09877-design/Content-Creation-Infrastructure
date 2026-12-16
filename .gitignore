@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Secrets — never commit keys
+.env
+.env.*
+*.key
+*.pem
+
+# Media files (big, generated)
+*.mp4
+*.mov
+*.mkv
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.srt
+*.ass
+*.png
+*.jpg
+*.jpeg
+*.webp
+!docs/**/*.png
+
+# Models and caches
+models/
+*.onnx
+*.pt
+*.pth
+*.bin
+.cache/
+~/.cache/whisper/
+
+# Outputs
+output/
+out/
+separated/
+temp/
+tmp/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

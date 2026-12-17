@@ -34,15 +34,20 @@ python templates/transcribe.py --input match.mp4 --language ar --model medium
 
 ```bash
 python templates/make_shorts.py --input base.mp4 --srt subs.srt --output short.mp4
-python templates/make_shorts.py --input base.mp4 --srt subs.srt --start 00:00:15 --duration 25
+python templates/make_shorts.py --input base.mp4 --srt subs.srt --start 00:00:15 --duration 25 --srt-timing source
 ```
 
 بيقص، يكبّر للعمودي ١٠٨٠×١٩٢٠، ويحرق الترجمة في النص تحت.
 
+لو ملف الـ SRT بتوقيت الفيديو الأصلي، استخدم `--srt-timing source` (الافتراضي). لو بتقص من الثانية ١٥، سطر ترجمته بتبدأ عند الثانية ١٧ هيظهر بعد ثانيتين من بداية الشورت. السطور اللي بتعدّي حدود القص بتتقصر عند الحد، والسطور برّه الجزء بتتشال. لو ملف الترجمة جاهز بتوقيت الشورت نفسه من الثانية صفر، استخدم `--srt-timing clip` عشان التوقيت مايتخصمش مرتين.
+
+مع ترجمة بتوقيت الفيديو الأصلي، اكتب وقت بداية القص بالثواني (زي `15.5`) أو `HH:MM:SS.mmm` (زي `00:00:15.500`).
+
 | الخيار | معناه | الافتراضي |
 |---|---|---|
 | `--input` | الفيديو الأصلي | مطلوب |
-| `--srt` | ملف الترجمة | بدون ترجمة |
+| `--srt` | ملف الترجمة UTF-8 | بدون ترجمة |
+| `--srt-timing` | `source` لتوقيت الفيديو الأصلي، أو `clip` لتوقيت الشورت | `source` |
 | `--output` | الملف الناتج | `short.mp4` |
 | `--start` | بداية القص `00:01:30` | من الأول |
 | `--duration` | طول الجزء بالثواني | لحد الآخر |
